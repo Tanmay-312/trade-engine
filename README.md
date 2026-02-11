@@ -79,8 +79,10 @@ The system is split into three decoupled microservices:
 - Node.js 20+
 
 - Zerodha Kite API Key & Secret
+</br>
 
-### 1. Clone & Configure
+#### Choose either of method 1.2 or method 2.1 + 2.2 + 2.3. Method 1.1 is common.
+### 1.1. Clone & Configure
 
 ```bash
 git clone https://github.com/yourusername/trade-engine.git
@@ -99,9 +101,26 @@ KITE_REQUEST_TOKEN=  # Updated manually daily
 MODE=LIVE            # SIMULATION or LIVE
 TRADING_ENABLED=false # Safety switch (false = Ghost Mode)
 BRAIN_URL=localhost:50051
+
+# Kindly put both the db urls, name, password, dbname, port, etc in env after running them on local system
 ```
 
-### 2. The Brain (Python)
+### 1.2. Run all the once (only for windows)
+
+``` bash
+# windows
+./start_all.ps1
+
+# linux
+chmod +x start_all.sh
+./start_all.sh
+
+# mac
+chmod +x start_all.command
+./start_all.command
+```
+
+### 2.1. The Brain (Python)
 
 Install dependencies and train the initial model:
 
@@ -112,7 +131,7 @@ python train.py # Downloads data from yfinance and generates model.json
 python server.py # Starts the gRPC inference engine
 ```
 
-### 3. The Muscle (Go)
+### 2.2. The Muscle (Go)
 
 Run the execution engine:
 
@@ -120,16 +139,16 @@ Run the execution engine:
 cd backend
 go mod tidy
 go run main.go
-Follow the terminal prompt to login to Zerodha if token is expired.
+# Follow the terminal prompt to login to Zerodha if token is expired.
 ```
 
-### 4. The Dashboard (Next.js)
+### 2.3. The Dashboard (Next.js)
 
 ```bash
 cd frontend
 npm install
 npm run dev
-Visit http://localhost:3000 to view the trading desk.
+# Visit http://localhost:3000 to view the trading desk.
 ```
 
 ---
@@ -143,7 +162,7 @@ Before going live, verify your strategy:
 ```bash
 cd brain
 python backtest.py
-Check the generated equity_curve.png to ensure positive expectancy.
+# Check the generated equity_curve.png to ensure positive expectancy.
 ```
 
 ### Phase 2: Ghost Mode (Simulation)

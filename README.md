@@ -6,7 +6,7 @@ A high-frequency, ML-backed trading engine designed for scalping Nifty 50 Option
 
 ## 🎯 Features
 
-- **Hybrid Architecture**: Go for speed, Python for intelligence.
+- **Hybrid Architecture**: Go for speed, microservices and concurrency; Python for real-time data intelligence and time-series.
 
 - **Real-time Scalping**: Targets 1-3 point scalps on Nifty 50.
 
@@ -105,7 +105,7 @@ BRAIN_URL=localhost:50051
 # Kindly put both the db urls, name, password, dbname, port, etc in env after running them on local system
 ```
 
-### 1.2. Run all the once (only for windows)
+### 1.2. Run all the once
 
 ``` bash
 # windows

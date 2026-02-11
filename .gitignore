@@ -1,0 +1,94 @@
+# =========================
+# 🔐 SECRETS & ENV VARIABLES
+# =========================
+.env
+.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# =========================
+# 🧠 PYTHON (BRAIN)
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# =========================
+# 💪 GO (BACKEND)
+# =========================
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+# Test binary
+*.test
+# Output of the go coverage tool
+*.out
+# Vendor folder (if you are not using vendor mode)
+vendor/
+
+# =========================
+# 💻 NEXT.JS (FRONTEND)
+# =========================
+node_modules/
+/.next/
+/out/
+# Production build files
+/build
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# =========================
+# 🛠 IDE & OS FILES
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# =========================
+# 📝 LOGS & DATABASES
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Local QuestDB/Postgres data (if you mapped volumes in Docker)
+qdb_root/
+pg_data/
